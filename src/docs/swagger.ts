@@ -9,6 +9,9 @@ const swaggerDefinition = {
   servers: [
     { url: '/api/v1' },
   ],
+  tags: [
+    { name: 'Accounts', description: 'Accounts management' },
+  ],
   components: {
     schemas: {
       AccountPayload: {
@@ -38,6 +41,112 @@ const swaggerDefinition = {
           accounts: { type: 'integer' },
           prospects: { type: 'integer' },
           children: { type: 'integer' },
+        },
+      },
+      ErrorResponse: {
+        type: 'object',
+        properties: {
+          message: { type: 'string' },
+          errors: { type: 'array', items: { type: 'object' } },
+        },
+      },
+    },
+  },
+  paths: {
+    '/accounts': {
+      post: {
+        tags: ['Accounts'],
+        summary: 'Create an account',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/AccountPayload' },
+            },
+          },
+        },
+        responses: {
+          '201': {
+            description: 'Created',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/Account' },
+              },
+            },
+          },
+          '400': {
+            description: 'Validation error',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ErrorResponse' },
+              },
+            },
+          },
+        },
+      },
+    },
+    '/accounts/{id}': {
+      put: {
+        tags: ['Accounts'],
+        summary: 'Update an account',
+        parameters: [
+          {
+            name: 'id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'Account ObjectId',
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/AccountPayload' },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            description: 'Updated',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/Account' },
+              },
+            },
+          },
+          '400': {
+            description: 'Validation error',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ErrorResponse' },
+              },
+            },
+          },
+          '404': {
+            description: 'Not found',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ErrorResponse' },
+              },
+            },
+          },
+        },
+      },
+    },
+    '/accounts/stats': {
+      get: {
+        tags: ['Accounts'],
+        summary: 'Get accounts stats',
+        responses: {
+          '200': {
+            description: 'Stats',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/Stats' },
+              },
+            },
+          },
         },
       },
     },
