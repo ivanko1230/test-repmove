@@ -1,11 +1,15 @@
 import express from 'express';
 import { MongoClient } from 'mongodb';
 import accountsRouter from './routes/accounts';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './docs/swagger';
 
 const app = express();
 
 app.use(express.json());
 app.use('/api/v1', accountsRouter);
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Global error handler for JSON parse errors
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
